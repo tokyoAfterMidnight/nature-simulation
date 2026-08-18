@@ -1,6 +1,7 @@
+import entities.*;
+
 public class Simulation {
     public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
         GameMap map = new GameMap(10, 10);
         map.putEntity(new Coordinates(2, 4), new Grass());
         map.putEntity(new Coordinates(3, 4), new Grass());
@@ -16,9 +17,14 @@ public class Simulation {
 
         map.putEntity(new Coordinates(8, 8), new Predator());
 
-        for (int width = 0; width < map.getWidth(); width++) {
-            for (int height = 0; height < map.getHeight(); height++) {
-                if 
+        for (int height = 1; height <= map.getHeight(); height++) {
+            for (int width = 1; width <= map.getWidth(); width++) {
+                Entity entity = map.getEntity(new Coordinates(width, height));
+                if (entity == null){
+                    System.out.print(".");
+                } else {
+                    System.out.print(entity.getSymbol());
+                }
             }
             System.out.println();
         }
@@ -35,6 +41,6 @@ public class Simulation {
     // }
 
     // public void pauseSimulation(){
-            
+
     // }
 }

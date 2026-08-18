@@ -1,4 +1,6 @@
-public class Grass extends StaticEntity{
+package entities;
+
+public class Grass extends StaticEntity {
 
     @Override
     public String getSymbol() {

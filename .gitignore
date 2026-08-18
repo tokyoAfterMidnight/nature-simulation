@@ -1,3 +1,6 @@
 .vscode/
 README.md
 Plan.md
+.idea/
+nature-simulation.iml
+out/

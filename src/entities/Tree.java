@@ -1,4 +1,6 @@
-public class Tree extends StaticEntity{
+package entities;
+
+public class Tree extends StaticEntity {
 
     @Override
     public String getSymbol() {
