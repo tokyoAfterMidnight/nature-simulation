@@ -1,3 +1,5 @@
+package map;
+
 import java.util.Objects;
 
 public class Coordinates{
@@ -9,11 +11,11 @@ public class Coordinates{
         this.y = y;
     }
 
-    //equals для проверки coordinates, 
-    //потому что одинковые значения в coordinates могут дать разные значения в памяти
+    //переопределение equals
+    //потому что хэшмап сравнивает значения в памяти, а не значения x y
     @Override
     public boolean equals(Object o){
-        if (this == o) return true; 
+        if (this == o) return true;
         if (getClass() != o.getClass()) return false;
         Coordinates other = (Coordinates) o;
         return x == other.x && y == other.y;
