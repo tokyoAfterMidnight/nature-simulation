@@ -16,10 +16,12 @@ public class GameMap {
 
     public void putEntity(Coordinates coordinates, Entity entity){
         if (coordinates.x > width || coordinates.y > height || coordinates.x < 1 || coordinates.y < 1){
-            System.err.println("Entity вне координат");
-        } else {
-            map.put(coordinates, entity);
+            throw new IllegalArgumentException("Entity вне координат");
         }
+        if (map.containsKey(coordinates)) {
+            throw new IllegalArgumentException("Клетка уже занята");
+        }
+        map.put(coordinates, entity);
     }
 
     public Entity getEntity(Coordinates coordinates){
